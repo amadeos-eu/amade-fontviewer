@@ -33,7 +33,7 @@ public final class AmadeFontViewerApplication {
         }
         List<Path> files = files(args);
         Optional<String> family = family(args);
-        AmadeApplication.launch(APP, injector -> {
+        AmadeApplication.launchSingle(APP, args, injector -> {
             Windows windows = injector.getInstance(Windows.class);
             if (files.isEmpty()) windows.showMain(family);
             else files.forEach(windows::openFile);
